@@ -38,11 +38,15 @@ const moodText = document.getElementById("mood-text");
 const moodButton = document.getElementById("mood-button");
 
 let currentTask = "";
+let currentInventory = [];
+let activeMode = ""; // запам'ятовує, що саме зараз відправляти: "quest" або "inventory"
 
 if (tg) {
   tg.MainButton.onClick(() => {
-    if (currentTask) {
+    if (activeMode === "quest" && currentTask) {
       tg.sendData(JSON.stringify({ type: "quest", task: currentTask }));
+    } else if (activeMode === "inventory" && currentInventory.length > 0) {
+      tg.sendData(JSON.stringify({ type: "inventory", items: currentInventory }));
     }
   });
 }
@@ -50,6 +54,7 @@ if (tg) {
 questButton.addEventListener("click", () => {
   const index = Math.floor(Math.random() * QUEST_TASKS.length);
   currentTask = QUEST_TASKS[index];
+  activeMode = "quest";
   questText.textContent = currentTask;
 
   if (tg) {
@@ -67,6 +72,8 @@ inventoryButton.addEventListener("click", () => {
     picked.push(pool.splice(index, 1)[0]);
   }
 
+  currentInventory = picked;
+  activeMode = "inventory";
   inventoryList.textContent = "";
 
   picked.forEach((item) => {
@@ -74,6 +81,11 @@ inventoryButton.addEventListener("click", () => {
     listItem.textContent = item;
     inventoryList.appendChild(listItem);
   });
+
+  if (tg) {
+    tg.MainButton.setText("Надіслати спорядження в чат 🎒");
+    tg.MainButton.show();
+  }
 });
 
 moodButton.addEventListener("click", () => {

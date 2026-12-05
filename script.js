@@ -1,3 +1,10 @@
+const tg = window.Telegram?.WebApp || null;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
 const QUEST_TASKS = [
   "Знайди загублений компас у туманному лісі до заходу сонця.",
   "Переправся через бурхливу річку і дістанься старої вежі.",
@@ -30,9 +37,25 @@ const inventoryButton = document.getElementById("inventory-button");
 const moodText = document.getElementById("mood-text");
 const moodButton = document.getElementById("mood-button");
 
+let currentTask = "";
+
+if (tg) {
+  tg.MainButton.onClick(() => {
+    if (currentTask) {
+      tg.sendData(JSON.stringify({ type: "quest", task: currentTask }));
+    }
+  });
+}
+
 questButton.addEventListener("click", () => {
   const index = Math.floor(Math.random() * QUEST_TASKS.length);
-  questText.textContent = QUEST_TASKS[index];
+  currentTask = QUEST_TASKS[index];
+  questText.textContent = currentTask;
+
+  if (tg) {
+    tg.MainButton.setText("Надіслати завдання в чат 🚀");
+    tg.MainButton.show();
+  }
 });
 
 inventoryButton.addEventListener("click", () => {

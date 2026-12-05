@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Аватар провідника">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9b82ff"/>
+      <stop offset="100%" stop-color="#4a35a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#sky)"/>
+  <path d="M16 128c6-34 22-48 48-48s42 14 48 48H16z" fill="#241c3d"/>
+  <path d="M34 74c-2-34 12-52 30-52s32 18 30 52c-8-14-18-20-30-20s-22 6-30 20z" fill="#32275a"/>
+  <ellipse cx="64" cy="60" rx="18" ry="20" fill="#f2c9a6"/>
+  <path d="M46 54c2-14 8-22 18-22s16 8 18 22c-6-8-12-11-18-11s-12 3-18 11z" fill="#3d3268"/>
+  <circle cx="57" cy="60" r="2.2" fill="#2a2340"/>
+  <circle cx="71" cy="60" r="2.2" fill="#2a2340"/>
+  <path d="M58 70q6 5 12 0" fill="none" stroke="#c4896a" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="64" cy="100" r="11" fill="#f0c14a"/>
+  <circle cx="64" cy="100" r="7.5" fill="#2a2340"/>
+  <path d="M64 93.5 66.8 100 64 98.1 61.2 100z" fill="#f0c14a"/>
+  <path d="M64 106.5 61.2 100 64 101.9 66.8 100z" fill="#f4f1ea"/>
+</svg>

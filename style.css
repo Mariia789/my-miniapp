@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1f1b2e;
+  color: #ffffff;
+  font-family: sans-serif;
+}
+
+.app {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: center;
+}
+
+.subtitle {
+  margin-top: 0;
+}
+
+.card {
+  background: #2d2745;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  object-fit: cover;
+}
+
+#quest-button,
+#inventory-button,
+#mood-button {
+  background: #7c5cff;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#quest-button:hover,
+#inventory-button:hover,
+#mood-button:hover {
+  background: #6846f0;
+}
+
+#inventory-list {
+  text-align: left;
+  padding-left: 20px;
+}
